@@ -1,10 +1,31 @@
 let x = 0, y = 0;
 
-document.addEventListener('keydown', function(e){
-    if(e.keyCode == 37) y -= 5;
-    if(e.keyCode == 39) y += 5;
-    if(e.keyCode == 38) x -= 5;
-    if(e.keyCode == 40) x += 5;
+const cubesCoordinates = [{x:0, y:0, z:0}, {x:1, y:0, z:0}, {x:0, y:0, z:-1}];
+const cubesColors = ['rgb(255, 0, 0)', 'rgb(0, 255, 0)', 'rgb(0, 0, 255)'];
+const cubeExample = document.querySelector('.cube');
 
-    document.querySelector('.cube').style.transform = `rotateY(${y}deg) rotateX(${x}deg)`;
-});
+const cubePlanes = ['front', 'back', 'left', 'right', 'top', 'bottom'];
+
+function addCube(x, y, z, cubeColor)
+{
+    const newCube = cubeExample.cloneNode(true);
+    document.querySelector(".world").appendChild(newCube);
+
+    let cubeWidth = newCube.offsetWidth;
+
+    newCube.style.transform = `translate3d(${x * cubeWidth}px, ${y * cubeWidth}px, ${z * cubeWidth}px)`;
+    for(let i = 0; i < newCube.children.length; i++)
+    {
+        newCube.children[i].style.backgroundColor = cubeColor;
+    }
+};
+
+function generateCubes()
+{
+    for(let i = 0; i < cubesCoordinates.length; i++)
+    {
+        addCube(cubesCoordinates[i].x, cubesCoordinates[i].y, cubesCoordinates[i].z, cubesColors[i]);
+    }
+}
+
+generateCubes();

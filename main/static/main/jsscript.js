@@ -1,6 +1,6 @@
 let x = 0, y = 0;
 
-const cubesCoordinates = [{x:0, y:0, z:0}, {x:1, y:0, z:0}, {x:0, y:0, z:-1}];
+const cubesCoordinates = [{x:0, y:0, z:0}, {x:2, y:0, z:0}, {x:0, y:0, z:-1}];
 const cubesColors = ['rgb(255, 0, 0)', 'rgb(0, 255, 0)', 'rgb(0, 0, 255)'];
 const cubeExample = document.querySelector('.cube');
 

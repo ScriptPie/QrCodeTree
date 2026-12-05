@@ -29,3 +29,35 @@ function generateCubes()
 }
 
 generateCubes();
+
+function getCookie(name) {
+    let cookieValue = null;
+
+    if (document.cookie) {
+        const cookies = document.cookie.split(';');
+
+        for (let cookie of cookies) {
+            cookie = cookie.trim();
+
+            if (cookie.startsWith(name + '=')) {
+                cookieValue = decodeURIComponent(
+                    cookie.substring(name.length + 1)
+                );
+                break;
+            }
+        }
+    }
+
+    return cookieValue;
+}
+
+function load_data()
+{
+    fetch('/upload_data/', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json','X-CSRFToken': getCookie('csrftoken')},
+        body: JSON.stringify({name: "Krutoy"})
+    });
+}
+
+load_data();
